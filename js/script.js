@@ -1,98 +1,125 @@
-// 页面功能脚本
-document.addEventListener('DOMContentLoaded', function() {
-    // ===== 导航：点击平滑滚动 + 滚动高亮 =====
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('#home, #news, #publications, #experience, #awards');
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const backToTop = document.getElementById('backToTop');
+const navbar = document.querySelector('.navbar');
+const background = document.querySelector('.page-background');
+const sections = Array.from(document.querySelectorAll('.nav-link[href^="#"]'), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+})).filter(({ section }) => section);
 
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetSection = document.querySelector(this.getAttribute('href'));
-            if (targetSection) {
-                const offsetTop = targetSection.getBoundingClientRect().top + window.scrollY - 80;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
+if (themeToggle) {
+    const themeLabel = themeToggle.querySelector('.theme-label');
 
-    // 滚动时更新导航高亮
-    function updateActiveNav() {
-        let current = '';
-        const scrollPosition = window.scrollY + 100;
-
-        sections.forEach(section => {
-            const rect = section.getBoundingClientRect();
-            const sectionTop = rect.top + window.scrollY;
-            const sectionHeight = rect.height;
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-        });
+    function updateThemeButton() {
+        const isDark = root.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeLabel.textContent = isDark ? 'Light' : 'Dark';
     }
-
-    let scrollTimeout;
-    window.addEventListener('scroll', function() {
-        if (scrollTimeout) {
-            window.cancelAnimationFrame(scrollTimeout);
-        }
-        scrollTimeout = window.requestAnimationFrame(updateActiveNav);
-    });
-
-    // 初始化时更新一次
-    updateActiveNav();
-
-    // 导航栏阴影随滚动增强
-    const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        navbar.style.boxShadow = window.pageYOffset > 0
-            ? '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            : '0 1px 3px 0 rgba(0, 0, 0, 0.1)';
-    });
-
-    // ===== 黑白主题切换 =====
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
-    const isDark = () => document.documentElement.classList.contains('dark');
 
     themeToggle.addEventListener('click', () => {
-        const dark = !isDark();
-        document.documentElement.classList.toggle('dark', dark);
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-        themeIcon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+        const isDark = root.classList.toggle('dark');
+        updateThemeButton();
+        try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch {
+            // The current theme still applies when storage is unavailable.
+        }
     });
 
-    // 同步按钮图标
-    themeIcon.className = isDark() ? 'fas fa-sun' : 'fas fa-moon';
-});
+    updateThemeButton();
+    themeToggle.hidden = false;
+}
 
-// 在控制台输出一些有趣的信息
-console.log('🎓 Welcome to my academic homepage!');
-console.log(`📚 Currently showcasing ${document.querySelectorAll('.publication-item').length} publications`);
-
-// 回到顶部按钮功能
-const backToTopButton = document.getElementById('backToTop');
-
-// 显示/隐藏回到顶部按钮
-window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 300) {
-        backToTopButton.classList.add('show');
-    } else {
-        backToTopButton.classList.remove('show');
+const newsArchive = document.getElementById('news-archive');
+if (newsArchive) {
+    const olderNews = Array.from(document.getElementById('news-list').children).slice(6);
+    if (olderNews.length > 0) {
+        newsArchive.querySelector('.news-list').append(...olderNews);
+        newsArchive.hidden = false;
+        newsArchive.addEventListener('toggle', scheduleScrollUpdate);
     }
+}
+
+let scrollFrame;
+function updateScrollState() {
+    scrollFrame = undefined;
+    const scrollTop = window.scrollY;
+    const navBottom = navbar?.getBoundingClientRect().bottom ?? 0;
+    const visibleSection = sections.findLast(({ section }) =>
+        section.getBoundingClientRect().top <= navBottom + 48
+    );
+    const atBottom = scrollTop > 0 && scrollTop + window.innerHeight >= root.scrollHeight - 2;
+    const current = atBottom ? sections.at(-1) : visibleSection ?? sections[0];
+
+    for (const entry of sections) {
+        entry.link.classList.toggle('active', entry === current);
+        if (entry === current) {
+            entry.link.setAttribute('aria-current', 'location');
+        } else {
+            entry.link.removeAttribute('aria-current');
+        }
+    }
+
+    if (backToTop) {
+        backToTop.hidden = scrollTop < 360;
+    }
+
+    background?.style.setProperty('--scroll-shift', `${Math.min(scrollTop * .04, 105)}px`);
+}
+
+function scheduleScrollUpdate() {
+    scrollFrame ??= requestAnimationFrame(updateScrollState);
+}
+
+window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+window.addEventListener('resize', scheduleScrollUpdate);
+updateScrollState();
+
+backToTop?.addEventListener('click', () => {
+    if (window.location.hash) history.replaceState(history.state, '', '#home');
+    document.getElementById('main').focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
 });
 
-// 点击回到顶部
-backToTopButton.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+if (background) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pointerFrame;
+
+    function clearSpotlight() {
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = undefined;
+        background.classList.remove('has-pointer');
+    }
+
+    window.addEventListener('pointermove', event => {
+        if (reduceMotion.matches || event.pointerType === 'touch') return;
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+            background.style.setProperty('--pointer-x', `${event.clientX}px`);
+            background.style.setProperty('--pointer-y', `${event.clientY}px`);
+            background.classList.add('has-pointer');
+        });
+    }, { passive: true });
+
+    root.addEventListener('pointerleave', clearSpotlight);
+    window.addEventListener('blur', clearSpotlight);
+    window.addEventListener('resize', clearSpotlight);
+
+    window.addEventListener('click', event => {
+        if (reduceMotion.matches || event.detail === 0 ||
+            event.target.closest('a, button, summary, input, select, textarea, [contenteditable]')) return;
+
+        const ripple = document.createElement('span');
+        ripple.className = 'background-ripple';
+        ripple.style.setProperty('--ripple-x', `${event.clientX}px`);
+        ripple.style.setProperty('--ripple-y', `${event.clientY}px`);
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        background.append(ripple);
     });
-});
+
+    reduceMotion.addEventListener('change', () => {
+        clearSpotlight();
+        background.querySelectorAll('.background-ripple').forEach(ripple => ripple.remove());
+    });
+}

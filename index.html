@@ -28,372 +28,347 @@
     <!-- Favicon: robot -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- 主题初始化（防止刷新时闪烁） -->
+    <link rel="stylesheet" href="css/homepage.css">
     <script>
-        (function () {
-            var theme = localStorage.getItem('theme');
-            if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            if (theme === 'dark') document.documentElement.classList.add('dark');
-        })();
+        try {
+            const theme = localStorage.getItem('theme');
+            document.documentElement.classList.toggle('dark',
+                theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches));
+        } catch {
+            document.documentElement.classList.toggle('dark',
+                matchMedia('(prefers-color-scheme: dark)').matches);
+        }
     </script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
+    <div class="page-background" aria-hidden="true">
+        <div class="background-contours"></div>
+        <div class="background-points"></div>
+    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header navbar">
+        <div class="page-width header-inner">
+            <nav class="nav-links" aria-label="Sections">
+                <a href="#home" class="nav-link active" aria-current="location">About</a>
                 <a href="#news" class="nav-link">News</a>
                 <a href="#publications" class="nav-link">Publications</a>
                 <a href="#experience" class="nav-link">Experience</a>
+                <a href="#services" class="nav-link">Services</a>
                 <a href="#awards" class="nav-link">Awards</a>
-            </div>
-            <button id="themeToggle" class="theme-toggle" title="Toggle Dark / Light Mode" aria-label="Toggle dark mode">
-                <i class="fas fa-moon"></i>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <span class="theme-icon" aria-hidden="true"></span>
+                <span class="theme-label" aria-hidden="true">Dark</span>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <main class="main-content">
-        <div class="layout" id="home">
-            <!-- 左侧固定栏：头像、名字、联系方式 -->
-            <aside class="sidebar">
-                <div class="hero-image">
-                    <img src="images/profile-new.jpg" alt="Wenbo Yu" class="profile-img">
+    <main id="main" class="page-width" tabindex="-1">
+        <section id="home" class="section" aria-labelledby="about-title">
+            <header class="profile">
+                <div>
+                    <h1 class="profile-name">Wenbo Yu <span class="name-zh" lang="zh-CN">余文博</span></h1>
+                    <p class="profile-role">Senior Undergraduate Student</p>
                 </div>
-                <h1 class="hero-title name-title">
-                    <span class="name-en">Wenbo Yu</span>
-                    <span class="name-zh">余文博</span>
-                </h1>
-                <p class="sidebar-status">Senior Undergraduate Student</p>
-                <p class="sidebar-subtitle">Robot Learning · Agentic Robotics</p>
-                <div class="contact-links">
-                    <a href="mailto:uiversalmariner@gmail.com" class="contact-link" title="Email" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="CV_Wenbo_Yu.pdf" target="_blank" class="contact-link" title="CV" aria-label="CV">
-                        <span class="cv-text">CV</span>
-                    </a>
-                    <a href="https://github.com/universalmariner" target="_blank" class="contact-link" title="GitHub" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://scholar.google.com/citations?user=BwA_8WQAAAAJ&hl=zh-CN" target="_blank" class="contact-link" title="Google Scholar" aria-label="Google Scholar">
-                        <i class="fas fa-graduation-cap"></i>
-                    </a>
+                <img class="profile-portrait" src="images/profile-new.jpg" alt="Portrait of Wenbo Yu" width="948" height="1000" fetchpriority="high">
+                <ul class="contact-links" aria-label="Contact and profiles">
+                    <li><a href="mailto:uiversalmariner@gmail.com">Email</a></li>
+                    <li><a href="CV_Wenbo_Yu.pdf" target="_blank" rel="noopener">CV</a></li>
+                    <li><a href="https://github.com/universalmariner" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://scholar.google.com/citations?user=BwA_8WQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a></li>
+                </ul>
+            </header>
+
+            <h2 id="about-title" class="section-title">About Me</h2>
+            <p class="hero-description">
+                I am a senior undergraduate student majoring in Automation at <a href="https://english.bjfu.edu.cn/" target="_blank" rel="noopener" class="highlight-link">Beijing Forestry University</a>.
+            </p>
+            <p class="hero-description">
+                I am also a member of <a href="https://gewu-lab.github.io/" target="_blank" rel="noopener" class="highlight-link">GeWu-Lab</a>, working closely with <a href="https://xwinks.github.io/" target="_blank" rel="noopener" class="highlight-link">Wenke Xia</a> and <a href="https://dtaoo.github.io/" target="_blank" rel="noopener" class="highlight-link">Prof. Di Hu</a>, and previously worked closely with <a href="https://chezhengping.xyz/" target="_blank" rel="noopener" class="highlight-link">Zhengping Che</a> at <a href="https://www.x-humanoid.com/?lang=en" target="_blank" rel="noopener" class="highlight-link">Beijing Innovation Center of Humanoid Robotics</a>.
+            </p>
+            <p class="hero-description">
+                This past summer, I was fortunate to serve as a Summer Research Intern at the <a href="https://arc-l.github.io/" target="_blank" rel="noopener" class="highlight-link">ARC Lab@Rutgers University</a>, advised by <a href="https://scholar.google.com/citations?user=jkRa2LEAAAAJ&hl=en" target="_blank" rel="noopener" class="highlight-link">Prof. Jingjin Yu</a>.
+            </p>
+            <p class="hero-description">
+                My research interests focus on <strong class="research-keyword">Robot Learning</strong> and <strong class="research-keyword">Agentic Robotics</strong>, with a particular emphasis on <strong class="research-keyword">multimodal perception</strong> to achieve <strong class="research-keyword">general and robust physical intelligence</strong> in complex real-world environments.
+            </p>
+
+            <p class="positions-text">
+                <strong>I am actively seeking CS/Robotics PhD positions starting Fall 2027.</strong>
+                <span>Feel free to reach out anytime!</span>
+            </p>
+        </section>
+
+        <section id="news" class="section" aria-labelledby="news-title">
+            <h2 id="news-title" class="section-title">Latest News</h2>
+            <ul id="news-list" class="news-list">
+                <li class="news-item">
+                    <time class="news-date" datetime="2026-12">2026-12</time>
+                    <p class="news-content">
+                        <strong class="conference-name">AAAI 2027</strong> - "DesignAgent: Efficient and Adaptive Search Framework for Robot Morphology Design" has been accepted!
+                        Thanks to all co-authors!
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2026-11">2026-11</time>
+                    <p class="news-content">
+                        <strong class="conference-name">IEEE RA-L</strong> - "Affordance2Action: Task-Conditioned Scene-level Affordance Grounding for Real-Time Manipulation" has been accepted!
+                        Thanks to all co-authors!
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2026-10">2026-10</time>
+                    <p class="news-content">
+                        <strong class="conference-name">CoRL 2026 Workshop TAG</strong> - "CoRAct: From Reasoning to Action: Consequence-Grounded Alignment for Vision-Language-Action Models" has been accepted!
+                        Thanks to all co-authors!
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2026-09">2026-09</time>
+                    <p class="news-content">
+                        <strong class="conference-name">CoRL 2026</strong> - Two papers ("Robo-ValueRL" & "Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution") have been accepted!
+                        Thanks to all co-authors!
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2026-06">2026-06</time>
+                    <p class="news-content">
+                        <strong>Research</strong> - Started research at Rutgers University as a summer intern.
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2026-02">2026-02</time>
+                    <p class="news-content">
+                        <strong class="conference-name">CVPR 2026</strong> - Our paper "GeCo-SRT: Geometry-aware Continual Adaptation for Robotic Cross-Task Sim-to-Real Transfer" has been accepted!
+                        Thanks to all co-authors!
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2025-04">2025-04</time>
+                    <p class="news-content">
+                        <strong class="conference-name">CHI 2025</strong> - Served as a Student Volunteer at ACM CHI Conference in Yokohama, Japan.
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2024-12">2024-12</time>
+                    <p class="news-content">
+                        <strong>Research</strong> - Started research at GeWu-Lab, Renmin University of China as a Research Assistant.
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2024-12">2024-12</time>
+                    <p class="news-content">
+                        <strong>Award</strong> - Received Second Prize in Beijing Division of China International College Students' Innovation Competition 2024.
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2024-11">2024-11</time>
+                    <p class="news-content">
+                        <strong>Scholarship</strong> - Awarded First Class Scholarship for Outstanding Students (Top 1%) at Beijing Forestry University.
+                    </p>
+                </li>
+            </ul>
+            <details id="news-archive" class="news-archive" hidden>
+                <summary><span class="folder-icon" aria-hidden="true"></span> Older news</summary>
+                <ul class="news-list"></ul>
+            </details>
+        </section>
+
+        <section id="publications" class="section" aria-labelledby="publications-title">
+            <h2 id="publications-title" class="section-title">Publications</h2>
+
+            <ul class="publications-list">
+                <li class="publication-item">
+                    <div class="pub-image">
+                        <img src="images/geco-srt.png" alt="GeCo-SRT" width="1692" height="866" loading="lazy" decoding="async">
+                    </div>
+                    <div class="pub-content">
+                        <p class="pub-venue">CVPR 2026</p>
+                        <h3 class="pub-title">GeCo-SRT: Geometry-aware Continual Adaptation for Robotic Cross-Task Sim-to-Real Transfer</h3>
+                        <p class="pub-authors"><span class="author-me">Wenbo Yu*</span>, Wenke Xia*, Weitao Zhang, Di Hu</p>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2602.20871" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+                            <a href="https://github.com/NamelessCrew/GeCo-SRT" target="_blank" rel="noopener" class="pub-link">Code</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="publication-item">
+                    <div class="pub-image">
+                        <img src="images/robo-valuerl.jpg" alt="Robo-ValueRL" width="2000" height="1541" loading="lazy" decoding="async">
+                    </div>
+                    <div class="pub-content">
+                        <p class="pub-venue">CoRL 2026</p>
+                        <h3 class="pub-title">Robo-ValueRL: Reliable Value Estimation for Offline-to-Online Reinforcement Learning</h3>
+                        <p class="pub-authors">Wenke Xia*, Pei Ren*, <span class="author-me">Wenbo Yu</span>, Yizhuo Zhang, Jifan Li, Yixue Zhang, Yinuo Zhao, Qingyang Gao, Jianlong Fu, Jian Tang, Ji-Rong Wen, Zhengping Che, Di Hu</p>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2607.09866" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+                            <a href="https://gewu-lab.github.io/Robo-ValueRL/" target="_blank" rel="noopener" class="pub-link">Project</a>
+                            <a href="https://github.com/Open-X-Humanoid/Robo-ValueRL" target="_blank" rel="noopener" class="pub-link">Code</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="publication-item">
+                    <div class="pub-image">
+                        <img src="images/barrier-constrained.png" alt="Barrier-Constrained Guidance" width="800" height="300" loading="lazy" decoding="async">
+                    </div>
+                    <div class="pub-content">
+                        <p class="pub-venue">CoRL 2026</p>
+                        <h3 class="pub-title">Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution</h3>
+                        <p class="pub-authors"><span class="author-me">Wenbo Yu</span>*, Jifan Li*, Wenke Xia, Yuchen Li, Yizhuo Zhang, Pei Ren, Zhengping Che†, Di Hu†</p>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2610.14997" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+                            <a href="https://github.com/NamelessCrew/FreeBar" target="_blank" rel="noopener" class="pub-link">Code</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="publication-item">
+                    <div class="pub-image">
+                        <img src="images/a2a-teaser.png" alt="Affordance2Action" width="2193" height="879" loading="lazy" decoding="async">
+                    </div>
+                    <div class="pub-content">
+                        <p class="pub-venue">IEEE RA-L</p>
+                        <h3 class="pub-title">Affordance2Action: Task-Conditioned Scene-level Affordance Grounding for Real-Time Manipulation</h3>
+                        <p class="pub-authors">Litao Liu*, Yifan Han*, Pengfei Yi, <span class="author-me">Wenbo Yu</span>, Hanqing Wang, Haoran Du, Enze Yuan, Zilin Yuan, Ruiding Feng, Michael Liu, Qi Zhang, Jingjin Yu</p>
+                        <p class="pub-description">
+                            This work was completed during their internship at Rutgers University–New Brunswick.
+                        </p>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2606.04172" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+                            <a href="https://arc-l.github.io/a2a/" target="_blank" rel="noopener" class="pub-link">Project</a>
+                            <a href="https://github.com/arc-l/a2a" target="_blank" rel="noopener" class="pub-link">Code</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="publication-item">
+                    <div class="pub-image">
+                        <img src="images/coract.png" alt="CoRAct" width="1365" height="965" loading="lazy" decoding="async">
+                    </div>
+                    <div class="pub-content">
+                        <p class="pub-venue">CoRL 2026 Workshop TAG</p>
+                        <h3 class="pub-title">From Reasoning to Action: Consequence-Grounded Alignment for Vision-Language-Action Models</h3>
+                        <p class="pub-authors">Yixue Zhang, Wenke Xia, Kun Wu, <span class="author-me">Wenbo Yu</span>, Pei Ren, Junnan Nie, Di Hu, Zhengping Che, Chang Liu</p>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2610.39543v1" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+                            <a href="https://onlyxingxingzyx.github.io/CoRAct/" target="_blank" rel="noopener" class="pub-link">Project</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="publication-item">
+                    <div class="pub-image">
+                        <img src="images/designagent.png" alt="DesignAgent" width="2119" height="891" loading="lazy" decoding="async">
+                    </div>
+                    <div class="pub-content">
+                        <p class="pub-venue">AAAI 2027</p>
+                        <h3 class="pub-title">DesignAgent: Efficient and Adaptive Search Framework for Robot Morphology Design</h3>
+                        <p class="pub-authors">Litao Liu, Pengfei Yi, Enze Yuan, Zilin Yuan, Haoran Du, Ishaan Myrie, Yifan Han, <span class="author-me">Wenbo Yu</span>, Xiyu Ke, Jingjin Yu</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="experience" class="section" aria-labelledby="experience-title">
+            <h2 id="experience-title" class="section-title">Experience</h2>
+            <ul class="experience-list">
+                <li class="experience-item">
+                    <img class="experience-logo" src="images/ruc-logo.jpg" alt="GeWu-Lab" width="1304" height="1304" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="experience-title">Research Assistant</h3>
+                        <p class="experience-organization">GeWu-Lab, Renmin University of China</p>
+                    </div>
+                    <p class="experience-date"><time datetime="2025-01">Jan. 2025</time> – Present</p>
+                </li>
+
+                <li class="experience-item">
+                    <img class="experience-logo" src="images/x-humanoid-logo.png" alt="Beijing Innovation Center of Humanoid Robotics" width="1101" height="366" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="experience-title">Research Intern</h3>
+                        <p class="experience-organization">Beijing Innovation Center of Humanoid Robotics</p>
+                    </div>
+                    <p class="experience-date"><time datetime="2026-01">Jan. 2026</time> – <time datetime="2026-07">Jul. 2026</time></p>
+                </li>
+
+                <li class="experience-item">
+                    <img class="experience-logo" src="images/rutgers-logo.png" alt="ARC Lab, Rutgers University" width="447" height="447" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="experience-title">Summer Research Intern</h3>
+                        <p class="experience-organization">ARC Lab, Rutgers University</p>
+                    </div>
+                    <p class="experience-date"><time datetime="2026-05">May 2026</time> – Present</p>
+                </li>
+
+                <li class="experience-item">
+                    <img class="experience-logo" src="images/bfu-logo.png" alt="Beijing Forestry University" width="828" height="816" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="experience-title">Bachelor of Engineering</h3>
+                        <p class="experience-organization">Beijing Forestry University</p>
+                    </div>
+                    <p class="experience-date">Sep 2023 - Jun 2027 (Expected)</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="services" class="section" aria-labelledby="services-title">
+            <h2 id="services-title" class="section-title">Academic Services</h2>
+
+            <div class="services-list">
+                <div class="services-group">
+                    <h3 class="services-subtitle">Conference Reviewer</h3>
+                    <p>IROS 2026 · CoRL 2026 · CoRL 2026 Workshop TAG · ICRA 2027</p>
                 </div>
-            </aside>
-
-            <!-- 右侧内容：自我介绍、News、Publications 等 -->
-            <div class="content">
-                <section class="section hero-section">
-                    <div class="hero-text">
-                        <p class="hero-description">
-                            I am a senior undergraduate student majoring in Automation at <a href="https://english.bjfu.edu.cn/" target="_blank" class="highlight-link">Beijing Forestry University</a>.
-                        </p>
-                        <p class="hero-description">
-                            I am also a member of <a href="https://gewu-lab.github.io/" target="_blank" class="highlight-link">GeWu-Lab</a>, working closely with <a href="https://xwinks.github.io/" target="_blank" class="highlight-link">Wenke Xia</a> and <a href="https://dtaoo.github.io/" target="_blank" class="highlight-link">Prof. Di Hu</a>, and previously worked closely with <a href="https://chezhengping.xyz/" target="_blank" class="highlight-link">Zhengping Che</a> at <a href="https://www.x-humanoid.com/?lang=en" target="_blank" class="highlight-link">Beijing Innovation Center of Humanoid Robotics</a>.
-                        </p>
-                        <p class="hero-description">
-                            This past summer, I was fortunate to serve as a Summer Research Intern at the <a href="https://arc-l.github.io/" target="_blank" class="highlight-link">ARC Lab@Rutgers University</a>, advised by <a href="https://scholar.google.com/citations?user=jkRa2LEAAAAJ&hl=en" target="_blank" class="highlight-link">Prof. Jingjin Yu</a>.
-                        </p>
-                        <p class="hero-description">
-                            My research interests focus on <span class="highlight-keyword">Robot Learning</span> and <span class="highlight-keyword">Agentic Robotics</span>, with a particular emphasis on <span class="highlight-keyword">multimodal perception</span> to achieve <span class="highlight-goal">general and robust physical intelligence</span> in complex real-world environments.
-                        </p>
-
-                        <div class="looking-for-positions">
-                            <p class="positions-text">
-                                <strong>🔍 I am actively seeking CS/Robotics PhD positions starting Fall 2027.</strong>
-                                <em>Feel free to reach out anytime!</em>
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="news" class="section">
-                    <div class="container">
-                        <h2 class="section-title">Latest News</h2>
-                        <div class="news-list">
-                            <div class="news-item">
-                                <span class="news-date">2026-11</span>
-                                <p class="news-content">
-                                    <strong class="conference-name">🎉 IEEE RA-L</strong> - "Affordance2Action: Task-Conditioned Scene-level Affordance Grounding for Real-Time Manipulation" has been accepted!
-                                    Thanks to all co-authors!
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2026-10</span>
-                                <p class="news-content">
-                                    <strong class="conference-name">🎉 CoRL 2026 Workshop TAG</strong> - "CoRAct: From Reasoning to Action: Consequence-Grounded Alignment for Vision-Language-Action Models" has been accepted!
-                                    Thanks to all co-authors!
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2026-09</span>
-                                <p class="news-content">
-                                    <strong class="conference-name">🎉 CoRL 2026</strong> - Two papers ("Robo-ValueRL" & "Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution") have been accepted!
-                                    Thanks to all co-authors!
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2026-06</span>
-                                <p class="news-content">
-                                    <strong>Research</strong> - Started research at Rutgers University as a summer intern.
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2026-02</span>
-                                <p class="news-content">
-                                    <strong class="conference-name">🎉 CVPR 2026</strong> - Our paper "GeCo-SRT: Geometry-aware Continual Adaptation for Robotic Cross-Task Sim-to-Real Transfer" has been accepted!
-                                    Thanks to all co-authors!
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2025-04</span>
-                                <p class="news-content">
-                                    <strong class="conference-name">CHI 2025</strong> - Served as a Student Volunteer at ACM CHI Conference in Yokohama, Japan.
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2024-12</span>
-                                <p class="news-content">
-                                    <strong>Research</strong> - Started research at GeWu-Lab, Renmin University of China as a Research Assistant.
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2024-12</span>
-                                <p class="news-content">
-                                    <strong>Award</strong> - Received Second Prize in Beijing Division of China International College Students' Innovation Competition 2024.
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2024-11</span>
-                                <p class="news-content">
-                                    <strong>Scholarship</strong> - Awarded First Class Scholarship for Outstanding Students (Top 1%) at Beijing Forestry University.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="publications" class="section">
-                    <div class="container">
-                        <h2 class="section-title">Publications</h2>
-
-                        <div class="publications-list">
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/geco-srt.png" alt="GeCo-SRT">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">GeCo-SRT: Geometry-aware Continual Adaptation for Robotic Cross-Task Sim-to-Real Transfer <span class="conference-name">CVPR 2026</span></h3>
-                                    <p class="pub-authors"><span class="author-me">Wenbo Yu*</span>, Wenke Xia*, Weitao Zhang, Di Hu</p>
-                                    <div class="pub-links">
-                                        <a href="https://arxiv.org/abs/2602.20871" target="_blank" class="pub-link">arXiv</a>
-                                        <a href="https://github.com/NamelessCrew/GeCo-SRT" target="_blank" class="pub-link">Code</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/robo-valuerl.jpg" alt="Robo-ValueRL">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Robo-ValueRL: Reliable Value Estimation for Offline-to-Online Reinforcement Learning <span class="conference-name">CoRL 2026</span></h3>
-                                    <p class="pub-authors">Wenke Xia*, Pei Ren*, <span class="author-me">Wenbo Yu</span>, Yizhuo Zhang, Jifan Li, Yixue Zhang, Yinuo Zhao, Qingyang Gao, Jianlong Fu, Jian Tang, Ji-Rong Wen, Zhengping Che, Di Hu</p>
-                                    <div class="pub-links">
-                                        <a href="https://arxiv.org/abs/2607.09866" target="_blank" class="pub-link">arXiv</a>
-                                        <a href="https://gewu-lab.github.io/Robo-ValueRL/" target="_blank" class="pub-link">Project</a>
-                                        <a href="https://github.com/Open-X-Humanoid/Robo-ValueRL" target="_blank" class="pub-link">Code</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/barrier-constrained.png" alt="Barrier-Constrained Guidance">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution <span class="conference-name">CoRL 2026</span></h3>
-                                    <p class="pub-authors"><span class="author-me">Wenbo Yu</span>*, Jifan Li*, Wenke Xia, Yuchen Li, Yizhuo Zhang, Pei Ren, Zhengping Che†, Di Hu†</p>
-                                    <div class="pub-links">
-                                        <a href="https://arxiv.org/abs/2610.14997" target="_blank" class="pub-link">arXiv</a>
-                                        <a href="https://github.com/NamelessCrew/FreeBar" target="_blank" class="pub-link">Code</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/a2a-teaser.png" alt="Affordance2Action">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Affordance2Action: Task-Conditioned Scene-level Affordance Grounding for Real-Time Manipulation <span class="conference-name">IEEE RA-L</span></h3>
-                                    <p class="pub-authors">Litao Liu*, Yifan Han*, Pengfei Yi, <span class="author-me">Wenbo Yu</span>, Hanqing Wang, Haoran Du, Enze Yuan, Zilin Yuan, Ruiding Feng, Michael Liu, Qi Zhang, Jingjin Yu</p>
-                                    <p class="pub-description" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;">
-                                        This work was completed during their internship at Rutgers University–New Brunswick.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="https://arxiv.org/abs/2606.04172" target="_blank" class="pub-link">arXiv</a>
-                                        <a href="https://arc-l.github.io/a2a/" target="_blank" class="pub-link">Project</a>
-                                        <a href="https://github.com/arc-l/a2a" target="_blank" class="pub-link">Code</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/coract.png" alt="CoRAct">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">From Reasoning to Action: Consequence-Grounded Alignment for Vision-Language-Action Models <span class="conference-name">CoRL 2026 Workshop TAG</span></h3>
-                                    <p class="pub-authors">Yixue Zhang, Wenke Xia, Kun Wu, <span class="author-me">Wenbo Yu</span>, Pei Ren, Junnan Nie, Di Hu, Zhengping Che, Chang Liu</p>
-                                    <div class="pub-links">
-                                        <a href="https://arxiv.org/abs/2610.39543v1" target="_blank" class="pub-link">arXiv</a>
-                                        <a href="https://onlyxingxingzyx.github.io/CoRAct/" target="_blank" class="pub-link">Project</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="services" class="section">
-                    <div class="container">
-                        <h2 class="section-title">Academic Services</h2>
-
-                        <div class="services-columns">
-                            <div class="services-group">
-                                <h3 class="services-subtitle">Conference Reviewer</h3>
-                                <div class="services-list">
-                                    <span class="service-item">IROS 2026</span>
-                                    <span class="service-item">CoRL 2026</span>
-                                    <span class="service-item">CoRL 2026 Workshop TAG</span>
-                                    <span class="service-item">ICRA 2027</span>
-                                </div>
-                            </div>
-                            <div class="services-group">
-                                <h3 class="services-subtitle">Student Volunteer</h3>
-                                <div class="services-list">
-                                    <span class="service-item">CHI 2025</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="experience" class="section">
-                    <div class="container">
-                        <h2 class="section-title">Experience</h2>
-                        <div class="publications-list">
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/ruc-logo.jpg" alt="GeWu-Lab">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Research Assistant</h3>
-                                    <p class="pub-authors">GeWu-Lab, Renmin University of China</p>
-                                    <p class="pub-venue">Dec 2024 - Present</p>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/x-humanoid-logo.png" alt="Beijing Innovation Center of Humanoid Robotics">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Research Intern</h3>
-                                    <p class="pub-authors">Beijing Innovation Center of Humanoid Robotics</p>
-                                    <p class="pub-venue">Apr 2026 - Jul 2026</p>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/rutgers-logo.png" alt="ARC Lab, Rutgers University">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Summer Research Intern</h3>
-                                    <p class="pub-authors">ARC Lab, Rutgers University</p>
-                                    <p class="pub-venue">Summer 2026</p>
-                                </div>
-                            </div>
-
-                            <div class="publication-item">
-                                <div class="pub-image">
-                                    <img src="images/bfu-logo.png" alt="Beijing Forestry University">
-                                </div>
-                                <div class="pub-content">
-                                    <h3 class="pub-title">Bachelor of Engineering</h3>
-                                    <p class="pub-authors">Beijing Forestry University</p>
-                                    <p class="pub-venue">Sep 2023 - Jun 2027 (Expected)</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="awards" class="section">
-                    <div class="container">
-                        <h2 class="section-title">Honors & Awards</h2>
-                        <div class="news-list">
-                            <div class="news-item">
-                                <span class="news-date">2024</span>
-                                <p class="news-content">
-                                    <strong>First Class Scholarship for Outstanding Students</strong> (Top 1%), Beijing Forestry University
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2024</span>
-                                <p class="news-content">
-                                    <strong>Science and Technology Innovation Scholarship</strong>, Beijing Forestry University
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2024</span>
-                                <p class="news-content">
-                                    <strong>Second Prize (Beijing Division)</strong>, China International College Students' Innovation Competition
-                                </p>
-                            </div>
-                            <div class="news-item">
-                                <span class="news-date">2024 & 2025</span>
-                                <p class="news-content">
-                                    <strong>Third Prize</strong>, "TI Cup" Beijing College Student Electronic Design Competition
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <div class="services-group">
+                    <h3 class="services-subtitle">Student Volunteer</h3>
+                    <p>CHI 2025</p>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <section id="awards" class="section" aria-labelledby="awards-title">
+            <h2 id="awards-title" class="section-title">Honors & Awards</h2>
+            <ul class="news-list">
+                <li class="news-item">
+                    <time class="news-date" datetime="2024">2024</time>
+                    <p class="news-content">
+                        <strong>First Class Scholarship for Outstanding Students</strong> (Top 1%), Beijing Forestry University
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2024">2024</time>
+                    <p class="news-content">
+                        <strong>Science and Technology Innovation Scholarship</strong>, Beijing Forestry University
+                    </p>
+                </li>
+                <li class="news-item">
+                    <time class="news-date" datetime="2024">2024</time>
+                    <p class="news-content">
+                        <strong>Second Prize (Beijing Division)</strong>, China International College Students' Innovation Competition
+                    </p>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2024 & 2025</span>
+                    <p class="news-content">
+                        <strong>Third Prize</strong>, "TI Cup" Beijing College Student Electronic Design Competition
+                    </p>
+                </li>
+            </ul>
+        </section>
     </main>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top" title="Back to Top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" hidden>Top</button>
 
-    <footer class="footer">
-        <div class="container">
-            <!-- Visitor Map -->
-            <div class="visitor-map">
-                <h3 style="text-align: center; margin-bottom: 1rem; color: var(--text-primary);">Visitor Map</h3>
-                <div style="display: flex; justify-content: center; align-items: center;">
-                    <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=a8a9duv6IXl7SmOKZymmPL7NmKR7bH2Z6qVu9o_rras&cl=ffffff&w=a"></script>
-                </div>
-            </div>
-
-            <p style="margin-top: 2rem;">Last Updated: September 2026</p>
-            <p>
-                Thanks to <a href="https://jonbarron.info/" target="_blank">Jon Barron</a> for the website template inspiration
-            </p>
+    <footer class="footer page-width">
+        <div class="footer-details">
+            <p>Last updated <time datetime="2026-12">December 2026</time></p>
+            <p>Thanks to <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron</a> for the website template inspiration.</p>
+        </div>
+        <div class="visitor-map">
+            <h2>Visitor Map</h2>
+            <script id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=a8a9duv6IXl7SmOKZymmPL7NmKR7bH2Z6qVu9o_rras&amp;cl=ffffff&amp;w=a"></script>
         </div>
     </footer>
 
